@@ -15,7 +15,10 @@ const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;viewport.append(renderer.domElement);
 const pmrem=new THREE.PMREMGenerator(renderer),environment=new RoomEnvironment();scene.environment=pmrem.fromScene(environment,.04).texture;scene.environmentIntensity=.55;environment.dispose();pmrem.dispose();
 const hemi=new THREE.HemisphereLight(0xffffff,0x83927c,.7);scene.add(hemi);const sun=new THREE.DirectionalLight(0xfff7ea,1.7);sun.position.set(-20,45,15);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.09;controls.maxPolarAngle=Math.PI*.96;
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.mouseButtons.MIDDLE=THREE.MOUSE.PAN;
+for(const type of ['mousedown','auxclick'])renderer.domElement.addEventListener(type,e=>{if(e.button===1)e.preventDefault()});
+controls.enableDamping=true;controls.dampingFactor=.09;controls.maxPolarAngle=Math.PI*.96;
 const loader=new GLTFLoader(),draco=new DRACOLoader();draco.setDecoderPath('./vendor/three/examples/jsm/libs/draco/gltf/');loader.setDRACOLoader(draco);const ktx=new KTX2Loader();ktx.setTranscoderPath('./vendor/three/examples/jsm/libs/basis/').detectSupport(renderer);loader.setKTX2Loader(ktx);loader.setMeshoptDecoder(MeshoptDecoder);
 let root=null,bounds=null,currentView='perspective';
 
